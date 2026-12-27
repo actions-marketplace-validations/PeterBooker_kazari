@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v4"
 
 	"github.com/PeterBooker/kazari/internal/artifact"
 	"github.com/PeterBooker/kazari/internal/units"
@@ -347,7 +347,7 @@ auth: on
 		path + `: line 5: limits.max_files: want a whole number, got "lots"`,
 		path + `: line 6: limits.max_version_bytes: invalid size "50 megs"`,
 		path + `: line 8: listen.proxy_mode: want true or false, got "maybe"`,
-		path + ": line 10: serve.reserved_slugs: cannot unmarshal !!map into string",
+		path + ": line 10: serve.reserved_slugs: cannot construct !!map into string",
 		path + `: line 11: auth: want a mapping of keys, got "on"`,
 	} {
 		if !strings.Contains(err.Error(), want) {
@@ -714,7 +714,7 @@ func TestValidateErrors(t *testing.T) {
 		{"keep versions past the most", func(c *Config) { c.Lifecycle.KeepVersions = artifact.MaxKeepVersions + 1 },
 			"lifecycle.keep_versions: must be a whole number from 0"},
 		{"reserved slug case", func(c *Config) { c.Serve.ReservedSlugs = []string{"API"} }, "serve.reserved_slugs:"},
-		{"default visibility", func(c *Config) { c.Serve.DefaultVisibility = "private" }, "serve.default_visibility: must be one of public, unlisted, members"},
+		{"default visibility", func(c *Config) { c.Serve.DefaultVisibility = "secret" }, "serve.default_visibility: must be one of public, unlisted, members, private"},
 		{"share link lifetime", func(c *Config) { c.Serve.ShareLinkMaxTTL = 0 }, "serve.share_link_max_ttl: must be greater than 0"},
 		{"compression cache over half", func(c *Config) { c.Serve.CompressionCache = units.Memory{Share: 5001} },
 			"serve.compression_cache: must be a size, 0 to turn compression off, or a percentage above 0% and at most 50%"},
